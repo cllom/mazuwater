@@ -4,35 +4,26 @@ Static investor pitch site for **MazuGrid / MazuWater** — Hamburg water intell
 
 ## Preview online
 
-GitHub Pages URL (after the first deploy):
-
 **https://cllom.github.io/mazuwater/**
 
-## Local preview
+### One-time: turn on GitHub Pages
 
-Open `index.html` in a browser, or from this folder:
+1. Open https://github.com/cllom/mazuwater/settings/pages  
+2. Under **Build and deployment → Source**, choose **GitHub Actions**  
+3. Wait for the **Deploy GitHub Pages** workflow to finish (Actions tab)
+
+## Local preview
 
 ```bash
 python3 -m http.server 8080
 ```
 
-Then visit http://localhost:8080
+Visit http://localhost:8080
 
 ## Deploy over SSH
 
-SSH to GitHub is already set up for this machine (`git@github.com:cllom/mazuwater.git`).
+SSH already works on this Mac (`ssh -T git@github.com` → `Hi cllom!`). Remote: `git@github.com:cllom/mazuwater.git`.
 
 ```bash
-chmod +x deploy.sh
 ./deploy.sh
 ```
-
-Or manually:
-
-```bash
-git add -A
-git commit -m "Update site"
-git push origin main
-```
-
-The workflow in `.github/workflows/pages.yml` publishes the site on every push to `main`.
