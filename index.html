@@ -6,7 +6,7 @@
     <title>MazuWater — Water intelligence</title>
     <meta
       name="description"
-      content="MazuWater / MazuGrid: Hamburg water dashboard roadmap to waterway sensors and robotic river cleanup."
+      content="MazuWater: Hamburg water dashboard, pollution problem pitch, roadmap to sensors and robotic cleanup."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,21 +14,17 @@
       href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="css/site.css" />
   </head>
   <body>
-    <header class="site-header">
-      <div class="site-header__inner">
-        <a class="logo" href="#top">MazuWater</a>
-        <nav class="nav" aria-label="Main">
-          <a href="#problem">Problem</a>
-          <a href="#roadmap">Roadmap</a>
-          <a href="#live">Live data</a>
-        </nav>
-      </div>
-    </header>
-
-    <main id="top">
+    <div id="header"></div>
+    <main>
       <section class="hero">
         <div class="hero__bg" aria-hidden="true"></div>
         <div class="hero__grid">
@@ -48,23 +44,14 @@
           <aside class="panel">
             <p class="panel__label">Now shipping</p>
             <p class="panel__title">Phase 1</p>
-            <p class="panel__body">
+            <p class="muted" style="margin-top: 0.5rem">
               Software and data only — oxygen, temperature, pH, chlorophyll and more from Hamburg’s Elbe and Alster
               stations.
             </p>
-            <dl class="stats">
-              <div>
-                <dt>Stations</dt>
-                <dd>5</dd>
-              </div>
-              <div>
-                <dt>Rivers</dt>
-                <dd>2</dd>
-              </div>
-              <div>
-                <dt>Focus</dt>
-                <dd style="font-size: 1.125rem">Software</dd>
-              </div>
+            <dl class="stats" id="hero-stats">
+              <div><dt>Stations</dt><dd>—</dd></div>
+              <div><dt>Rivers</dt><dd>—</dd></div>
+              <div><dt>Focus</dt><dd style="font-size:1.125rem">Software</dd></div>
             </dl>
           </aside>
         </div>
@@ -72,7 +59,7 @@
 
       <section class="problem" id="problem">
         <div class="wrap">
-          <p class="section-label eyebrow" style="letter-spacing: 0.16em">The problem</p>
+          <p class="section-label">The problem</p>
           <h2>Rivers carry trash long before it reaches the ocean.</h2>
           <p class="lede">
             Plastic and debris choke waterways, harm biodiversity, and hit the people who live and work on the water.
@@ -84,7 +71,7 @@
           <img
             class="problem__img"
             src="assets/problem-river-trash.webp"
-            alt="Child standing in a river choked with floating plastic and debris"
+            alt="River choked with floating plastic and debris"
             width="2560"
             height="1707"
           />
@@ -110,8 +97,8 @@
               </div>
               <h3>Dashboard and Hamburg data</h3>
               <p>
-                Software and data first. We ingest public water measurements — oxygen, saturation, pH, air and water
-                temperature, chlorophyll and related signals — and turn them into a readable city dashboard.
+                Software and data first. We ingest public water measurements and turn them into a readable city
+                dashboard.
               </p>
               <ul>
                 <li>Air temperature (TempAir) °C</li>
@@ -129,7 +116,7 @@
               <h3>Waterway monitoring station</h3>
               <p>
                 Hardware on the waterway: floating or fixed sensor stations that feed the same platform with continuous
-                pollution tracking, not only archived daily values.
+                pollution tracking.
               </p>
               <ul>
                 <li>Floating and fixed sensor integration</li>
@@ -151,6 +138,11 @@
                 <li>Targeted cleanup routes</li>
                 <li>Ops layer on top of the grid</li>
               </ul>
+              <p style="margin-top: 1rem">
+                <a href="missions.html" style="color: var(--river); font-weight: 600; text-decoration: underline">
+                  Open mission planner
+                </a>
+              </p>
             </li>
           </ol>
         </div>
@@ -158,47 +150,23 @@
 
       <section class="live" id="live">
         <div class="wrap">
-          <p class="section-label">Phase 1 snapshot</p>
+          <p class="section-label" id="live-eyebrow">Phase 1 live</p>
           <h2>Hamburg water today</h2>
-          <p class="lede">
-            Sample readings from the public Hamburg water network (WGMN). Full interactive charts live in the Next.js
-            app; this static page shows the investor pitch.
-          </p>
-          <div class="station-grid">
-            <article class="station">
-              <h3>Seemannshöft</h3>
-              <p class="station__meta">Elbe · Watch</p>
-              <p class="station__vals">Oxygen 5.0 mg/l · pH 7.41 · 19.5 °C</p>
-            </article>
-            <article class="station">
-              <h3>Blankenese</h3>
-              <p class="station__meta">Elbe · Watch</p>
-              <p class="station__vals">Oxygen 5.4 mg/l · pH 7.61 · 19.5 °C</p>
-            </article>
-            <article class="station">
-              <h3>Lombardsbrücke</h3>
-              <p class="station__meta">Alster · Good</p>
-              <p class="station__vals">Oxygen 6.9 mg/l · pH 7.81 · 18.5 °C</p>
-            </article>
-            <article class="station">
-              <h3>Haselknick</h3>
-              <p class="station__meta">Alster · Good</p>
-              <p class="station__vals">Oxygen 7.3 mg/l · pH 7.58 · 16.4 °C</p>
-            </article>
-            <article class="station">
-              <h3>Bunthaus</h3>
-              <p class="station__meta">Elbe · Good</p>
-              <p class="station__vals">Oxygen 7.8 mg/l · pH 8.16 · 18.9 °C</p>
-            </article>
+          <p class="lede" id="live-summary">Loading archive…</p>
+          <dl class="live-stats" id="live-stats"></dl>
+          <div class="map-shell">
+            <div id="home-map" class="map-host"></div>
+            <p class="map-note">OpenStreetMap · pins mark named station sites.</p>
           </div>
+          <div class="cta-row" id="river-chips"></div>
+          <h3 class="page-title" style="font-size: 1.75rem; margin-top: 2.5rem">All stations</h3>
+          <div class="station-grid" id="station-grid"></div>
         </div>
       </section>
     </main>
+    <div id="footer"></div>
 
-    <footer class="site-footer">
-      <div class="wrap">
-        MazuWater / MazuGrid Phase 1 · Hamburger Wassergütemessnetz, Institut für Hygiene und Umwelt.
-      </div>
-    </footer>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script type="module" src="js/pages/home.js"></script>
   </body>
 </html>

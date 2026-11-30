@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mission planner — MazuWater</title>
+    <meta name="description" content="Phase 3 concept: plan robotic cleanup paths on the Elbe or Alster." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="css/site.css" />
+  </head>
+  <body>
+    <div id="header"></div>
+    <main class="page">
+      <div class="wrap">
+        <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / Mission planner</nav>
+        <p class="section-label" style="margin-top:1.5rem">Phase 3 concept</p>
+        <h1 class="page-title">Cleanup mission planner</h1>
+        <p class="lede">
+          Pick a deploy station, select river cleanup targets, and run a ship along the fairway — from launch to clean
+          legs and back.
+        </p>
+        <div class="mission-layout" style="margin-top:2rem">
+          <aside class="mission-aside" id="aside"></aside>
+          <div>
+            <div class="mission-map-shell">
+              <div id="mission-map" class="mission-map"></div>
+              <div class="leg-order" id="legs"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <div id="footer"></div>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script type="module" src="js/pages/missions.js"></script>
+  </body>
+</html>
