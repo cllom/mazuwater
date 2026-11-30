@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MazuWater — Water intelligence</title>
+    <meta
+      name="description"
+      content="MazuWater / MazuGrid: Hamburg water dashboard roadmap to waterway sensors and robotic river cleanup."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="logo" href="#top">MazuWater</a>
+        <nav class="nav" aria-label="Main">
+          <a href="#problem">Problem</a>
+          <a href="#roadmap">Roadmap</a>
+          <a href="#live">Live data</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero__bg" aria-hidden="true"></div>
+        <div class="hero__grid">
+          <div>
+            <p class="eyebrow">MazuGrid</p>
+            <h1>Water intelligence for cities that live on rivers.</h1>
+            <p class="lede">
+              Phase 1 is live: a software dashboard reading Hamburg’s public water network. Next we put sensors on the
+              waterway, then robotic cleanup where pollution shows up.
+            </p>
+            <div class="cta-row">
+              <a class="btn btn-ink" href="#problem">The problem</a>
+              <a class="btn btn-outline" href="#live">See live data</a>
+              <a class="btn btn-ghost" href="#roadmap">Roadmap</a>
+            </div>
+          </div>
+          <aside class="panel">
+            <p class="panel__label">Now shipping</p>
+            <p class="panel__title">Phase 1</p>
+            <p class="panel__body">
+              Software and data only — oxygen, temperature, pH, chlorophyll and more from Hamburg’s Elbe and Alster
+              stations.
+            </p>
+            <dl class="stats">
+              <div>
+                <dt>Stations</dt>
+                <dd>5</dd>
+              </div>
+              <div>
+                <dt>Rivers</dt>
+                <dd>2</dd>
+              </div>
+              <div>
+                <dt>Focus</dt>
+                <dd style="font-size: 1.125rem">Software</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </section>
+
+      <section class="problem" id="problem">
+        <div class="wrap">
+          <p class="section-label eyebrow" style="letter-spacing: 0.16em">The problem</p>
+          <h2>Rivers carry trash long before it reaches the ocean.</h2>
+          <p class="lede">
+            Plastic and debris choke waterways, harm biodiversity, and hit the people who live and work on the water.
+            Most of what ends up at sea first moves through rivers — so interception has to happen upstream, where the
+            flow concentrates.
+          </p>
+        </div>
+        <figure>
+          <img
+            class="problem__img"
+            src="assets/problem-river-trash.webp"
+            alt="Child standing in a river choked with floating plastic and debris"
+            width="2560"
+            height="1707"
+          />
+          <figcaption>
+            River plastic buildup — the load Phase 3 robotic cleanup has to meet.
+            <a href="https://rivercleaning.com/" target="_blank" rel="noreferrer">Image via River Cleaning</a>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="roadmap" id="roadmap">
+        <div class="wrap">
+          <p class="section-label">Roadmap</p>
+          <h2>Three phases. One grid.</h2>
+          <p class="lede">
+            Investors see working software today. Hardware and robotics follow on the same data foundation.
+          </p>
+          <ol class="phases">
+            <li class="phase">
+              <div class="phase__top">
+                <span class="phase__id">Phase 1</span>
+                <span class="pill pill-live">Live</span>
+              </div>
+              <h3>Dashboard and Hamburg data</h3>
+              <p>
+                Software and data first. We ingest public water measurements — oxygen, saturation, pH, air and water
+                temperature, chlorophyll and related signals — and turn them into a readable city dashboard.
+              </p>
+              <ul>
+                <li>Air temperature (TempAir) °C</li>
+                <li>Water temperature (Tw) °C</li>
+                <li>Oxygen concentration (O2) mg/l</li>
+                <li>Oxygen saturation (OT) %</li>
+                <li>pH-Value (pH)</li>
+              </ul>
+            </li>
+            <li class="phase">
+              <div class="phase__top">
+                <span class="phase__id">Phase 2</span>
+                <span class="pill pill-next">Next</span>
+              </div>
+              <h3>Waterway monitoring station</h3>
+              <p>
+                Hardware on the waterway: floating or fixed sensor stations that feed the same platform with continuous
+                pollution tracking, not only archived daily values.
+              </p>
+              <ul>
+                <li>Floating and fixed sensor integration</li>
+                <li>Real-time pollution tracking</li>
+                <li>Same software spine as Phase 1</li>
+              </ul>
+            </li>
+            <li class="phase">
+              <div class="phase__top">
+                <span class="phase__id">Phase 3</span>
+                <span class="pill pill-later">Later</span>
+              </div>
+              <h3>Robotic cleanup</h3>
+              <p>
+                Close the loop: when sensors flag a problem, surface ships intercept floating waste on the fairway.
+              </p>
+              <ul>
+                <li>Act on verified alerts</li>
+                <li>Targeted cleanup routes</li>
+                <li>Ops layer on top of the grid</li>
+              </ul>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="live" id="live">
+        <div class="wrap">
+          <p class="section-label">Phase 1 snapshot</p>
+          <h2>Hamburg water today</h2>
+          <p class="lede">
+            Sample readings from the public Hamburg water network (WGMN). Full interactive charts live in the Next.js
+            app; this static page shows the investor pitch.
+          </p>
+          <div class="station-grid">
+            <article class="station">
+              <h3>Seemannshöft</h3>
+              <p class="station__meta">Elbe · Watch</p>
+              <p class="station__vals">Oxygen 5.0 mg/l · pH 7.41 · 19.5 °C</p>
+            </article>
+            <article class="station">
+              <h3>Blankenese</h3>
+              <p class="station__meta">Elbe · Watch</p>
+              <p class="station__vals">Oxygen 5.4 mg/l · pH 7.61 · 19.5 °C</p>
+            </article>
+            <article class="station">
+              <h3>Lombardsbrücke</h3>
+              <p class="station__meta">Alster · Good</p>
+              <p class="station__vals">Oxygen 6.9 mg/l · pH 7.81 · 18.5 °C</p>
+            </article>
+            <article class="station">
+              <h3>Haselknick</h3>
+              <p class="station__meta">Alster · Good</p>
+              <p class="station__vals">Oxygen 7.3 mg/l · pH 7.58 · 16.4 °C</p>
+            </article>
+            <article class="station">
+              <h3>Bunthaus</h3>
+              <p class="station__meta">Elbe · Good</p>
+              <p class="station__vals">Oxygen 7.8 mg/l · pH 8.16 · 18.9 °C</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        MazuWater / MazuGrid Phase 1 · Hamburger Wassergütemessnetz, Institut für Hygiene und Umwelt.
+      </div>
+    </footer>
+  </body>
+</html>
