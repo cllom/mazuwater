@@ -221,7 +221,10 @@ export function renderHeader(active) {
   ];
   return `<header class="site-header">
     <div class="site-header__inner">
-      <a class="logo" href="index.html">MazuWater</a>
+      <a class="logo" href="index.html">
+        <img class="logo-mark" src="favicon.svg" width="28" height="28" alt="" />
+        <span>MazuWater</span>
+      </a>
       <nav class="nav" aria-label="Main">
         ${links
           .map(
