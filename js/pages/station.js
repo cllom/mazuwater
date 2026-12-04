@@ -12,6 +12,7 @@ import {
 } from "../core.js";
 import { mountReadingChart } from "../chart.js";
 import { mountStationMap } from "../maps.js";
+import { bindSensorStrip, renderSensorStrip, sensorsFromReadings } from "../sensors.js";
 
 const slug = qs("s");
 document.getElementById("header").innerHTML = renderHeader("live");
@@ -26,6 +27,9 @@ try {
   const snap = snapshot(station, network.archiveEnd);
   const params = network.parameters.filter((p) => station.parameters.includes(p.key));
   const river = network.rivers.find((r) => r.slug === station.river);
+  const previous =
+    station.readings.length > 1 ? station.readings[station.readings.length - 2] : undefined;
+  const sensors = sensorsFromReadings(snap.latest, previous);
 
   document.getElementById("content").innerHTML = `
     <nav class="crumb" aria-label="Breadcrumb">
@@ -43,6 +47,7 @@ try {
       · ${station.lat.toFixed(3)}° N, ${station.lon.toFixed(3)}° E
     </p>
     ${station.note ? `<p class="muted">${station.note}</p>` : ""}
+    ${renderSensorStrip(sensors)}
     <div class="map-shell" style="margin-top:1.5rem">
       <div id="station-map" class="map-host" style="height:280px"></div>
     </div>
@@ -51,6 +56,8 @@ try {
       <div id="chart-host"></div>
     </section>
   `;
+
+  bindSensorStrip(document.getElementById("content"));
 
   mountStationMap(
     document.getElementById("station-map"),

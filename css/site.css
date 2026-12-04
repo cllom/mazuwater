@@ -798,3 +798,137 @@ a.station-card:hover {
   background: transparent !important;
   border: 0 !important;
 }
+
+.sensor-strip {
+  position: relative;
+  margin-top: 2rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: #fff;
+}
+
+.sensor-strip__scroller {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.sensor-strip__scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.sensor-cell {
+  display: flex;
+  min-width: 148px;
+  flex-direction: column;
+  justify-content: space-between;
+  scroll-snap-align: start;
+  border-right: 1px solid var(--line);
+  padding: 1rem;
+}
+
+.sensor-cell:last-child {
+  border-right: 0;
+}
+
+.sensor-cell__top {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.sensor-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.2rem;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.sensor-cell__value-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+}
+
+.sensor-cell__value {
+  font-family: var(--font-display);
+  font-size: 1.875rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.sensor-cell__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  margin-top: 0.1rem;
+}
+
+.sensor-cell__unit {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.sensor-cell__label {
+  margin: 0.75rem 0 0;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.trend {
+  display: block;
+}
+
+.trend-flat {
+  width: 0.75rem;
+  height: 0.625rem;
+  color: var(--river);
+}
+
+.trend-up {
+  width: 0.625rem;
+  height: 0.5rem;
+  color: var(--good);
+}
+
+.trend-down {
+  width: 0.625rem;
+  height: 0.5rem;
+  color: var(--poor);
+}
+
+.sensor-strip__nav {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  width: 2.25rem;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: linear-gradient(90deg, #fff, rgba(255, 255, 255, 0.85), transparent);
+  color: var(--muted);
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+.sensor-strip__nav--left {
+  left: 0;
+}
+
+.sensor-strip__nav--right {
+  right: 0;
+  width: 2.5rem;
+  border-left: 1px solid var(--line);
+  background: #fff;
+}
